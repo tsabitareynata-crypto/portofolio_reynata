@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reynata Tsabita - Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* CSS Variables */
+        :root {
+            --dusty-rose: #C97C8A;
+            --warm-beige: #F4EDE4;
+            --off-white: #FAF8F5;
+            --dark-brown: #3A2E2A;
+        }
+
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--dark-brown);
+            background-color: var(--off-white);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background-color: var(--off-white);
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            font-weight: 600;
+            color: var(--dusty-rose);
+            margin-bottom: 20px;
+            line-height: 1.2;
+            text-align: center;
+        }
+
+        .hero .headline {
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            font-weight: 400;
+            margin-bottom: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            position: relative;
+        }
+
+        .hero .headline span {
+            display: inline-block;
+        }
+
+        .hero .headline img {
+            width: 80px;
+            height: 80px;
+            border-radius: 8px;
+            object-fit: cover;
+            margin: 0 10px;
+            vertical-align: middle;
+        }
+
+        .hero .subtext {
+            font-size: 1.1rem;
+            margin-bottom: 40px;
+            max-width: 600px;
+        }
+
+        .hero .hero-nav {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+
+        .hero .nav-btn {
+            padding: 10px 20px;
+            background-color: transparent;
+            color: var(--dusty-rose);
+            border: 2px solid var(--dusty-rose);
+            border-radius: 6px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .hero .nav-btn:hover {
+            background-color: var(--dusty-rose);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Photo Grid Below Hero - REMOVED and replaced with Stats */
+        .quote {
+            padding: 80px 0;
+            background-color: var(--warm-beige);
+        }
+
+        .quote blockquote {
+            font-style: italic;
+            font-weight: 300;
+            font-size: 1.5rem;
+            text-align: center;
+            color: var(--dark-brown);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* Sections */
+        section {
+            padding: 100px 0;
+        }
+
+        section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 40px;
+            color: var(--dusty-rose);
+        }
+
+        .about p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            max-width: 800px;
+            margin: 0 auto 20px;
+            text-align: center;
+        }
+
+        /* Skills */
+        .skills .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+        }
+
+        .skill-card {
+            background-color: var(--off-white);
+            padding: 30px 20px;
+            text-align: center;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .skill-card .icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+        }
+
+        .skill-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        .skill-card p {
+            font-size: 0.95rem;
+        }
+
+        /* Contact */
+        .contact .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+        }
+
+        .contact-card {
+            background-color: var(--off-white);
+            padding: 20px;
+            text-align: center;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .contact-card .icon {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .contact-card p {
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+
+        .contact-card a {
+            color: var(--dusty-rose);
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .contact-card a:hover {
+            text-decoration: underline;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+        }
+
+        /* Animations */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in-up.animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero {
+                padding: 40px 20px;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .hero .headline {
+                font-size: 1.8rem;
+                flex-direction: column;
+            }
+
+            .hero .headline img {
+                width: 60px;
+                height: 60px;
+            }
+
+            .quote {
+                padding: 60px 0;
+            }
+
+            .quote blockquote {
+                font-size: 1.2rem;
+            }
+
+            section {
+                padding: 60px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <section class="hero">
+        <h1>Reynata Tsabita</h1>
+        <div class="headline">
+            <span>Building</span>
+            <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=100&h=100&fit=crop&crop=entropy" alt="Networking Setup" style="border-radius: 8px;">
+            <span>digital systems</span>
+            <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?w=100&h=100&fit=crop&crop=entropy" alt="Coding Screen" style="border-radius: 8px;">
+            <span>with precision</span>
+            <img src="https://images.unsplash.com/photo-1518432031352-d6fc5c10da5a?w=100&h=100&fit=crop&crop=entropy" alt="Server Rack" style="border-radius: 8px;">
+            <span>and creativity.</span>
+            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=100&h=100&fit=crop&crop=entropy" alt="Technical Teamwork" style="border-radius: 8px;">
+        </div>
+        <p class="subtext">Siswi SMK Negeri 12 Malang – Teknik Komputer dan Jaringan<br>Berfokus pada networking, system configuration, dan pengembangan solusi digital yang stabil dan efisien.</p>
+        <nav class="hero-nav">
+            <button class="nav-btn" onclick="scrollToSection('about')">About Me</button>
+            <button class="nav-btn" onclick="scrollToSection('skills')">Skills</button>
+            <button class="nav-btn" onclick="scrollToSection('contact')">Contact</button>
+        </nav>
+    </section>
+
+    <div class="quote fade-in-up">
+        <div class="container">
+            <blockquote>"Still learning, still growing, still figuring things out — and that’s okay."</blockquote>
+        </div>
+    </div>
+
+    <section id="about" class="about fade-in-up">
+        <div class="container">
+            <h2>About Me</h2>
+            <p>Saya menjalani tiga tahun di SMK Negeri 12 Malang dengan banyak cerita dan pengalaman yang nggak terlupakan. Selama sekolah, saya belajar tentang networking seperti konfigurasi IP, routing, dan penggunaan Mikrotik. Saya juga mendalami server dan sistem seperti Linux dasar serta instalasi web server. Selain itu, saya belajar web development menggunakan HTML, CSS, dan JavaScript dasar.</p>
+            <p>Di luar teknis, saya juga aktif sebagai kontributor web sekolah bagian reporter. Dari situ saya belajar meliput kegiatan, menulis reportase, dan bekerja dalam tim. Pengalaman itu bikin saya lebih percaya diri dan lebih peka melihat hal-hal di sekitar saya.</p>
+            <p>Tiga tahun ini bukan cuma soal belajar teknologi, tapi juga belajar tanggung jawab, kerja sama, dan menghadapi tantangan dengan kepala dingin.</p>
+        </div>
+    </section>
+
+    <section id="skills" class="skills fade-in-up">
+        <div class="container">
+            <h2>Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <div class="icon">🔗</div>
+                    <h3>Networking</h3>
+                    <p>Mikrotik, IP config, routing</p>
+                </div>
+                <div class="skill-card">
+                    <div class="icon">🖥️</div>
+                    <h3>Server & System</h3>
+                    <p>Linux basic, web server</p>
+                </div>
+                <div class="skill-card">
+                    <div class="icon">💻</div>
+                    <h3>Web Development</h3>
+                    <p>HTML, CSS, basic JS</p>
+                </div>
+                <div class="skill-card">
+                    <div class="icon">🔧</div>
+                    <h3>Troubleshooting</h3>
+                    <p>Diagnosa masalah teknis, perbaikan efisien</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact fade-in-up">
+        <div class="container">
+            <h2>Contact</h2>
+            <p>Jika ingin berdiskusi, bekerja sama, atau sekadar berbagi cerita, silakan hubungi saya melalui platform berikut.</p>
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <div class="icon">📧</div>
+                    <p>Email</p>
+                    <a href="mailto:reytsabita@example.com">reytsabita@example.com</a>
+                </div>
+                <div class="contact-card">
+                    <div class="icon">📱</div>
+                    <p>WhatsApp</p>
+                    <a href="https://wa.me/1234567890">+62 123 456 7890</a>
+                </div>
+                <div class="contact-card">
+                    <div class="icon">📷</div>
+                    <p>Instagram</p>
+                    <a href="https://instagram.com/reytsabita">@reytsabita</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Smooth scroll function
+        function scrollToSection(sectionId) {
+            const element = document.getElementById(sectionId);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Intersection Observer for animations
+        document.addEventListener('DOMContentLoaded', function() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            const animatedElements = document.querySelectorAll('.fade-in-up');
+            animatedElements.forEach(el => observer.observe(el));
+        });
+
+        // Parallax effect for headline
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const rate = scrolled * -0.2;
+            document.querySelector('.headline').style.transform = `translateY(${rate}px)`;
+        });
+    </script>
+</body>
+</html>
